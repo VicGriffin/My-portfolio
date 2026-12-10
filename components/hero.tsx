@@ -4,6 +4,7 @@ import { motion } from "framer-motion"
 import { ArrowDown, ArrowUpRight, Check, Cloud, Code2, Github, Linkedin, Mail, Server, Sparkles } from "lucide-react"
 import Link from "next/link"
 import Image from "next/image"
+import TubesBackground from "@/components/tubes-background"
 
 const modules = [
   { icon: Code2, label: "Product interfaces", value: "React · Next.js · TypeScript", tone: "text-primary" },
@@ -15,6 +16,7 @@ export default function Hero() {
   return (
     <section id="home" className="relative isolate overflow-hidden border-b border-border/70">
       <div className="absolute inset-0 -z-10 hairline-grid opacity-45 [mask-image:linear-gradient(to_bottom,black,transparent_85%)]" />
+      <TubesBackground />
       <div className="absolute -right-32 top-20 -z-10 h-80 w-80 rounded-full bg-primary/10 blur-3xl" />
       <div className="hero-ghost" aria-hidden="true">ENGINEER</div>
       <div className="section-wrap flex min-h-[760px] items-center pb-20 pt-36 sm:pb-28 sm:pt-44 lg:min-h-[820px]">
