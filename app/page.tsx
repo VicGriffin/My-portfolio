@@ -9,8 +9,11 @@ import Education from "@/components/education"
 import Contact from "@/components/contact"
 import Footer from "@/components/footer"
 import MarqueeStrip from "@/components/marquee-strip"
+import { cms } from "@/lib/cms"
 
-export default function Home() {
+export default async function Home() {
+  const entries = await cms.getEntries("projects")
+  const projects = entries.map((entry) => entry.data).sort((a, b) => a.order - b.order)
   return (
     <main className="site-shell">
       <Hero />
@@ -19,7 +22,7 @@ export default function Home() {
       <Skills />
       <AiSection />
       <DevopsSection />
-      <Projects />
+      <Projects projects={projects} />
       <Experience />
       <Education />
       <Contact />
