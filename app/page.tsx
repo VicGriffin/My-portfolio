@@ -17,17 +17,17 @@ export default async function Home() {
   const projects = entries.map((entry) => entry.data).sort((a, b) => a.order - b.order)
   return (
     <main className="site-shell">
-      <Hero headline={hero.data.headline} />
-      <About />
-      <MarqueeStrip />
-      <Skills />
-      <AiSection />
+      <Hero headline={hero.data.headline} intro={hero.data.intro} role={hero.data.role} />
+      <About heading={hero.data.aboutHeading} intro={hero.data.aboutIntro} />
+      <MarqueeStrip focus={hero.data.focus} />
+      <Skills intro={hero.data.skillsIntro} />
+      <AiSection intro={hero.data.aiIntro} />
       <DevopsSection />
       <Projects projects={projects} />
       <Experience />
       <Education />
-      <Contact />
-      <Footer />
+      <Contact intro={hero.data.contactIntro} />
+      <Footer intro={hero.data.footerIntro} />
     </main>
   )
 }

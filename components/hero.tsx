@@ -1,17 +1,17 @@
 "use client"
 
 import { motion } from "framer-motion"
-import { ArrowDown, ArrowUpRight, Check, Cloud, Code2, Github, Linkedin, Mail, Server, Sparkles } from "lucide-react"
+import { ArrowDown, ArrowUpRight, BrainCircuit, Check, Cloud, Github, Linkedin, Mail, Server, Sparkles } from "lucide-react"
 import Link from "next/link"
 import Image from "next/image"
 
 const modules = [
-  { icon: Code2, label: "Product interfaces", value: "React · Next.js · TypeScript", tone: "text-primary" },
+  { icon: BrainCircuit, label: "AI-powered applications", value: "AI integrations · intelligent workflows", tone: "text-primary" },
   { icon: Server, label: "Application systems", value: "Node.js · FastAPI · PostgreSQL", tone: "text-accent" },
   { icon: Cloud, label: "Delivery layer", value: "AWS · Docker · Kubernetes", tone: "text-sky-500" },
 ]
 
-export default function Hero({ headline }: { headline: string }) {
+export default function Hero({ headline, intro, role }: { headline: string; intro: string; role: string }) {
   return (
     <section id="home" className="relative isolate overflow-hidden border-b border-border/70">
       <div className="absolute inset-0 -z-10 hairline-grid opacity-45 [mask-image:linear-gradient(to_bottom,black,transparent_85%)]" />
@@ -24,7 +24,7 @@ export default function Hero({ headline }: { headline: string }) {
               {headline}
             </h1>
             <p className="mt-8 max-w-xl text-base leading-8 text-muted-foreground sm:text-lg">
-              Victor Kamau is a software engineer in Nairobi building full-stack products, AI-powered applications, and the cloud foundations that keep them dependable.
+              {intro}
             </p>
             <div className="mt-10 flex flex-wrap items-center gap-3">
               <Link href="#projects" className="group inline-flex items-center gap-2 rounded-full bg-foreground px-5 py-3.5 font-mono text-[0.68rem] font-semibold uppercase tracking-[0.12em] text-background transition hover:bg-primary">
@@ -53,7 +53,7 @@ export default function Hero({ headline }: { headline: string }) {
                   <Image src="/images/victor-profile.jpg" alt="Victor Kamau" fill sizes="(max-width: 1024px) 100vw, 42vw" className="object-cover object-top opacity-90 grayscale-[15%] transition duration-700 hover:scale-105 hover:grayscale-0" priority />
                   <div className="absolute inset-0 bg-gradient-to-t from-foreground/75 via-transparent to-transparent" />
                   <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between text-background">
-                    <div><p className="font-display text-2xl font-semibold tracking-tight">Victor Kamau</p><p className="mt-1 font-mono text-[0.62rem] uppercase tracking-[0.16em] text-background/70">Software engineer · Nairobi</p></div>
+                    <div><p className="font-display text-2xl font-semibold tracking-tight">Victor Kamau</p><p className="mt-1 font-mono text-[0.62rem] uppercase tracking-[0.16em] text-background/70">{role} · Nairobi</p></div>
                     <Sparkles className="mb-1 h-5 w-5 text-primary" />
                   </div>
                 </div>

@@ -5,22 +5,22 @@ import { ArrowUpRight, BrainCircuit, Braces, Cloud, Database, Layers3, Terminal 
 import Link from "next/link"
 
 const groups = [
+  { label: "AI & data", icon: BrainCircuit, description: "Product-facing AI workflows, data analysis, and integrations that stay grounded in use cases.", technologies: ["AI integrations", "Data science", "Analytics", "Virtual assistants"] },
   { label: "Frontend", icon: Layers3, description: "Interfaces with a clear point of view and a dependable component foundation.", technologies: ["React", "Next.js", "TypeScript", "SCSS", "Tailwind CSS"] },
   { label: "Backend", icon: Braces, description: "APIs and application logic built to remain legible as products grow.", technologies: ["Node.js", "FastAPI", "Express"] },
-  { label: "AI & data", icon: BrainCircuit, description: "Product-facing AI workflows, data analysis, and integrations that stay grounded in use cases.", technologies: ["AI integrations", "Data science", "Analytics", "Virtual assistants"] },
   { label: "Cloud & DevOps", icon: Cloud, description: "The delivery layer for shipping, operating, and iterating on real systems.", technologies: ["AWS", "Docker", "Kubernetes", "Cloud Run"] },
   { label: "Databases", icon: Database, description: "Structured data foundations for reliable product behavior.", technologies: ["PostgreSQL", "MongoDB", "Supabase"] },
   { label: "Tools & practice", icon: Terminal, description: "A practical workflow that keeps quality close to the code.", technologies: ["Git", "REST APIs", "Web performance", "Responsive design"] },
 ]
 
-export default function Skills() {
+export default function Skills({ intro }: { intro: string }) {
   return (
     <section id="skills" className="section-space border-b border-border/70 bg-secondary/25">
       <div className="section-wrap">
         <div className="grid gap-10 lg:grid-cols-[.68fr_1.32fr] lg:gap-24">
           <div>
             <h2 className="display-face max-w-sm text-4xl font-semibold leading-[1.04] sm:text-5xl">The stack is a means. The system is the work.</h2>
-            <p className="mt-7 max-w-sm text-base leading-7 text-muted-foreground">A focused toolkit across product interfaces, application services, applied AI, and cloud delivery.</p>
+            <p className="mt-7 max-w-sm text-base leading-7 text-muted-foreground">{intro}</p>
             <Link href="#projects" className="group mt-8 inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-foreground transition hover:text-primary">See the stack in context <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" /></Link>
           </div>
           <div className="grid gap-3 sm:grid-cols-2">

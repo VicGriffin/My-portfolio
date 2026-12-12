@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react"
 
-export default function Preloader() {
+export default function Preloader({ role }: { role: string }) {
   const [isVisible, setIsVisible] = useState(true)
   const [isLeaving, setIsLeaving] = useState(false)
 
@@ -37,7 +37,7 @@ export default function Preloader() {
   return (
     <div className={`preloader ${isLeaving ? "preloader-leaving" : ""}`} role="status" aria-label="Loading Victor Kamau portfolio">
       <div className="preloader-topline"><span>VK / portfolio</span><span>2026</span></div>
-      <div className="preloader-center"><p className="preloader-label">Software engineer · Nairobi</p><p className="preloader-word">Loading<span className="text-primary">.</span></p></div>
+      <div className="preloader-center"><p className="preloader-label">{role} · Nairobi</p><p className="preloader-word">Loading<span className="text-primary">.</span></p></div>
       <div className="preloader-progress"><span className="preloader-progress-bar" /></div>
     </div>
   )
