@@ -12,11 +12,12 @@ import MarqueeStrip from "@/components/marquee-strip"
 import { cms } from "@/lib/cms"
 
 export default async function Home() {
-  const entries = await cms.getEntries("projects")
+  const [entries, hero] = await Promise.all([cms.getEntries("projects"), cms.getEntry("hero", "home")])
+  if (!hero) throw new Error("Hero content is missing")
   const projects = entries.map((entry) => entry.data).sort((a, b) => a.order - b.order)
   return (
     <main className="site-shell">
-      <Hero />
+      <Hero headline={hero.data.headline} />
       <About />
       <MarqueeStrip />
       <Skills />

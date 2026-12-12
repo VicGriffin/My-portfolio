@@ -3,6 +3,13 @@ import { defineCollection, defineConfig, fields } from "v0-cms/config"
 
 export default defineConfig({
   collections: {
+    hero: defineCollection({
+      label: "Hero",
+      body: false,
+      schema: z.object({
+        headline: z.string().min(1),
+      }),
+    }),
     projects: defineCollection({
       label: "Projects",
       body: false,

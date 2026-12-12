@@ -11,7 +11,7 @@ const modules = [
   { icon: Cloud, label: "Delivery layer", value: "AWS · Docker · Kubernetes", tone: "text-sky-500" },
 ]
 
-export default function Hero() {
+export default function Hero({ headline }: { headline: string }) {
   return (
     <section id="home" className="relative isolate overflow-hidden border-b border-border/70">
       <div className="absolute inset-0 -z-10 hairline-grid opacity-45 [mask-image:linear-gradient(to_bottom,black,transparent_85%)]" />
@@ -21,7 +21,7 @@ export default function Hero() {
         <div className="grid w-full items-center gap-16 lg:grid-cols-[1.05fr_.95fr] lg:gap-20">
           <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: [0.23, 1, 0.32, 1] }}>
             <h1 className="display-face max-w-3xl text-5xl font-semibold leading-[0.98] sm:text-6xl lg:text-[5.5rem]">
-              Software for the systems that move ideas forward.
+              {headline}
             </h1>
             <p className="mt-8 max-w-xl text-base leading-8 text-muted-foreground sm:text-lg">
               Victor Kamau is a software engineer in Nairobi building full-stack products, AI-powered applications, and the cloud foundations that keep them dependable.
