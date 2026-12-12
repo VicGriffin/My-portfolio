@@ -10,16 +10,16 @@ const principles = [
   { icon: CloudCog, title: "Built to run", text: "Cloud, containers, and delivery are part of the engineering work—not an afterthought after launch." },
 ]
 
-export default function About() {
+export default function About({ heading, intro }: { heading: string; intro: string }) {
   return (
     <section id="about" className="section-space border-b border-border/70">
       <div className="section-wrap">
         <div className="grid gap-12 lg:grid-cols-[.72fr_1.28fr] lg:gap-24">
           <div>
-            <h2 className="display-face max-w-md text-4xl font-semibold leading-[1.04] sm:text-5xl">Engineering with context, not just code.</h2>
+            <h2 className="display-face max-w-md text-4xl font-semibold leading-[1.04] sm:text-5xl">{heading}</h2>
           </div>
           <div>
-            <p className="max-w-2xl text-xl leading-9 text-muted-foreground sm:text-2xl">I work across the product surface area—from a sharp first screen to the services, data, and delivery systems underneath it.</p>
+            <p className="max-w-2xl text-xl leading-9 text-muted-foreground sm:text-2xl">{intro}</p>
             <div className="mt-10 grid gap-3 sm:grid-cols-3">
               {principles.map(({ icon: Icon, title, text }, index) => (
                 <motion.article key={title} initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-60px" }} transition={{ delay: index * 0.08 }} className="surface surface-hover rounded-2xl p-5">

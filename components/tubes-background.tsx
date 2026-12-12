@@ -67,8 +67,10 @@ export default function TubesBackground() {
 
   return (
     <>
-      <canvas ref={canvasRef} aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full opacity-45 dark:opacity-60" />
-      {ready && <button type="button" onClick={changeColors} className="absolute bottom-7 right-5 z-20 inline-flex items-center gap-2 rounded-full border border-border bg-background/90 px-3 py-2 font-mono text-xs text-foreground backdrop-blur-sm transition hover:border-primary sm:right-8" aria-label="Change the interactive tubes colors"><Sparkles className="h-4 w-4" /> Change colors</button>}
+      <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10">
+        <canvas ref={canvasRef} className="h-full w-full opacity-45 dark:opacity-60" />
+      </div>
+      {ready && <button type="button" onClick={changeColors} className="fixed bottom-7 right-5 z-40 inline-flex items-center gap-2 rounded-full border border-border bg-background/90 px-3 py-2 font-mono text-xs text-foreground backdrop-blur-sm transition hover:border-primary sm:right-8" aria-label="Change the interactive tubes colors"><Sparkles className="h-4 w-4" /> Change colors</button>}
     </>
   )
 }
